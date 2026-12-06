@@ -38,7 +38,7 @@ Contact: [mehmet.arslanoglu@batman.edu.tr](mailto:mehmet.arslanoglu@batman.edu.t
 4. Click **Calculate Hypsometric Curves**.
 5. To start again, click **Clear Results**.
 
-The user guide (`[USER GUIDE FILE NAME]`) explains every step with screenshots, including a worked example on depression filling and a troubleshooting table.
+The user guide (`[BATU-HA_User_Guide.docx]`) explains every step with screenshots, including a worked example on depression filling and a troubleshooting table.
 
 ## Running the code in the Code Editor
 
