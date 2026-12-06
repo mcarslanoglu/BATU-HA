@@ -1,7 +1,0 @@
-## License
-
-The source code is released under the MIT License (SPDX: MIT). See the [LICENSE](LICENSE) file for the full text.
-
-Copyright (c) 2026 [Copyright holder]
-
-The user guide and the documentation are licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
