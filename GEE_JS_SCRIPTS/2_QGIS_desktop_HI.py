@@ -1,5 +1,5 @@
 # ============================================================
-# BATU-HA | Madde 8: the same 5 basins and SRTM clips in QGIS (desktop)
+# BATU-HA | Reviewer 2: the same 5 basins and SRTM clips in QGIS (desktop)
 # Run in QGIS > Plugins > Python Console > Show Editor > open this file > Run
 # Put basins5.geojson and SRTM_<name>.tif (from GEE Drive export) in the folder below.
 # ============================================================
@@ -9,7 +9,7 @@ from osgeo import gdal, ogr
 import processing
 from qgis.core import QgsVectorLayer
 
-BASE = r'C:\Users\mehmet\Desktop\MEHMET_SENER_HOCA\20_HYPSOMETRY\zCLAUDEHYPSO\Madde8_masaustu_karsilastirma'
+BASE = r'C:\path\to\paper_scripts'   # folder with basins5.geojson and the SRTM_<name>.tif files
 NAME = 'Basin'                                   # same field as in GEE
 vec = QgsVectorLayer(os.path.join(BASE, 'basins5.geojson'), 'basins', 'ogr')
 rows = []

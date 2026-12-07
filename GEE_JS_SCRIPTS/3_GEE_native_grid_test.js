@@ -6,7 +6,7 @@
 // passed (crs = srtm.projection(), no scale), so the cells are those of the
 // GeoTIFFs used in QGIS. Output: GEE_native_grid_test.csv (Drive/BATUHA_desktop)
 // ============================================================
-// --- the five basins, taken from the same assets and names as GEE_Uygulama_Kodu.js
+// --- the five basins, taken from the same assets and names as BATU-HA-GEE-Code.js
 var Esmahanim = ee.FeatureCollection('projects/geeornek1/assets/Esmahanim');
 var BabuFinal = ee.FeatureCollection('projects/geeornek1/assets/Babu_Final');
 var misir     = ee.FeatureCollection('projects/geeornek1/assets/MISIR');

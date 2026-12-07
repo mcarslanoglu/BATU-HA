@@ -1,10 +1,10 @@
 // ============================================================
-// BATU-HA  |  Madde 8-9: desktop comparison and timing
+// BATU-HA  |  Reviewer 2: desktop comparison and timing
 // 1) exports 5 basin boundaries (GeoJSON) and SRTM GL1 clips (GeoTIFF, native grid)
 // 2) times the BATU-HA computation (M1 + 51 percentiles) at 30, 10 and 3 m
 //    and exports all runs as GEE_timing_results.csv (Drive/BATUHA_desktop)
 // ============================================================
-// --- the five basins, taken from the same assets and names as GEE_Uygulama_Kodu.js
+// --- the five basins, taken from the same assets and names as BATU-HA-GEE-Code.js
 var Esmahanim = ee.FeatureCollection('projects/geeornek1/assets/Esmahanim');
 var BabuFinal = ee.FeatureCollection('projects/geeornek1/assets/Babu_Final');
 var misir     = ee.FeatureCollection('projects/geeornek1/assets/MISIR');
