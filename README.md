@@ -6,10 +6,20 @@ BATU-HA computes the hypsometric curve and the hypsometric integral (HI) of any 
 
 * **Application (no Earth Engine account needed):** https://ee-mynet34.projects.earthengine.app/view/batu-ha
 * **Source code:** `BATU-HA-GEE-Code.js` in this repository
-* **User guide:** `[USER GUIDE FILE NAME]` in this repository
+* **User guide:** `BATU-HA_User_Guide.docx` in this repository
 * **Validation basin boundaries (47 basins, with provenance):** https://doi.org/10.5281/zenodo.19521732
 
 Contact: [mehmet.arslanoglu@batman.edu.tr](mailto:mehmet.arslanoglu@batman.edu.tr)
+
+**Repository layout**
+
+| Path | Content |
+|---|---|
+| `BATU-HA-GEE-Code.js` | source code of the application |
+| `BATU-HA_User_Guide.docx` | user guide |
+| `paper_scripts/` | scripts that produce the figures, tables and tests of the paper |
+| `data/` | output files of these scripts used in the paper (CSV) |
+| `LICENSE` | license of the source code (GPL-3.0) |
 
 ---
 
@@ -38,7 +48,7 @@ Contact: [mehmet.arslanoglu@batman.edu.tr](mailto:mehmet.arslanoglu@batman.edu.t
 4. Click **Calculate Hypsometric Curves**.
 5. To start again, click **Clear Results**.
 
-The user guide (`[BATU-HA_User_Guide.docx]`) explains every step with screenshots, including a worked example on depression filling and a troubleshooting table.
+The user guide (`BATU-HA_User_Guide.docx`) explains every step with screenshots, including a worked example on depression filling and a troubleshooting table.
 
 ## Running the code in the Code Editor
 
@@ -106,36 +116,50 @@ The paper describes the method, the validation and the comparison with desktop t
 
 ## Built-in test cases
 
-The code contains 53 test cases:
+The application contains 53 test cases:
 
 * **47 validation basins** whose HI values were published in peer-reviewed studies (Türkiye, India, Spain, the Philippines, Egypt and Saudi Arabia). These are the basins used in the paper. Their boundaries are archived with provenance at https://doi.org/10.5281/zenodo.19521732.
 * **6 illustrative sites in the United States** without a published HI. They are kept as examples for the USGS NED option and are **not** part of the validation.
 
-When the script is run in the Code Editor, the console prints summary tables for all test cases (published HI, HI computed from SRTM GL1, and elevation statistics). The raw table can be sorted in the console and exported as a CSV file through the Tasks tab.
+The application itself prints nothing to the Code Editor console. The tables of the test cases are produced by the figures and tables script described in the next section.
 
 ## Reproducing the results of the paper
 
-The main results of the paper (HI of the 47 validation basins with five global DEMs, the values after depression filling and the comparison with the complete curve) come from one batch export in the main code:
+The results of the paper for the 47 validation basins (Figures 4 to 7, the HI and elevation statistics of every basin and DEM, and the data of Supplementary Tables S1 to S3) come from the figures and tables script `paper_scripts/BATU-HA_Figures_Tables.js`; the additional tests listed at the end of this section have their own scripts. It uses the same computation as the application (native grid of each DEM, unweighted reducers, one reduction per DEM and basin) and the same basin boundaries.
 
-1. Open `BATU-HA-GEE-Code.js` in the Code Editor.
-2. Set `RUN_REVISION_BATCH = true` at the top of the script and click **Run**.
-3. Open the **Tasks** tab and run the task `BATU_HA_revision_batch`. The result is a CSV file in Google Drive with one row per basin and DEM (235 rows).
-4. Set the flag back to `false` before publishing the script as an App.
+1. Open `paper_scripts/BATU-HA_Figures_Tables.js` in the Code Editor and click **Run**. The five global DEMs are processed one after the other; the progress is shown in the console.
+2. When all DEMs are done, the script draws Figures 4 to 7 of the paper and prints the tables to the console, including:
+   * published and computed HI (M1, M2) of every basin with the difference ΔM1, and the minimum, maximum, mean, range and area of every basin, for the DEM set in `TESTCASE_TABLE_DEM` (default SRTM GL1);
+   * M1 and M2 of every basin for the five DEMs (Table A.1);
+   * elevation statistics per DEM and the inter-DEM spread of the minimum, maximum and relief;
+   * summary statistics by study area and by publication.
+3. Charts can be opened in a new tab with the pop-out button and saved as PNG, SVG or CSV.
 
-A second batch, `RUN_FULLCURVE_BATCH = true`, exports the comparison of the complete and the 51-point curves for the DEMs listed in `FULLCURVE_BATCH_DEMS`.
+Settings at the top of the script:
 
-The additional tests of the paper are provided as separate scripts in `[GEE_JS_SCRIPTS]`:
+| Setting | Effect |
+|---|---|
+| `FILL_DEPRESSIONS = true` | all statistics from depression-filled DEMs (`ee.Terrain.fillMinima`, 50 cells) |
+| `COMPUTE_FULL_CURVE` | HI of the complete empirical curve for Figure 6 (default `true`; slower) |
+| `EXPORT_CSV = true` | export task with all values, one row per basin and DEM |
+| `RUN_REVISION_BATCH = true` | export task `BATU_HA_revision_batch`: raw statistics, statistics after depression filling and the comparison with the complete curve for the 47 basins and five DEMs (235 rows); the data of Supplementary Tables S1 to S3 |
+| `RUN_FULLCURVE_BATCH = true` | comparison of the complete and the 51-point curves for the DEMs in `FULLCURVE_BATCH_DEMS`; printed for one DEM and exported as `BATU_HA_FullCurve_vs_51pt` |
+
+Export tasks are started in the **Tasks** tab of the Code Editor; the CSV files are written to Google Drive.
+
+The additional tests of the paper are provided as separate scripts in `GEE_JS_SCRIPTS`:
 
 | Script | Output file | Used in the paper |
 |---|---|---|
-| `[1_GEE_timing_export.js]` | `GEE_timing_results_nocache.csv` | Section 4.3, Table 4, Table A.2 |
-| `[2_QGIS_desktop_HI.py]` (QGIS Python console) | `QGIS_results.csv` | Section 4.2, Table 4 |
-| `[3_GEE_native_grid_test.js]` | `GEE_native_grid_test.csv` | Section 4.2 |
-| `[4_GEE_highres_England.js]` | `GEE_highres_England.csv` | Section 4.3, Table 6 |
-| `[5_GEE_pixel_inclusion_test.js]` | `GEE_pixel_inclusion_test.csv` | Section 4.2 |
-| `[6_GEE_pixel_counts.js]` | `GEE_pixel_counts.csv` | Section 4.7 |
+| `1_GEE_timing_export.js` | `GEE_timing_results_nocache.csv` | Section 4.3, Table 4, Table A.2 |
+| `2_QGIS_desktop_HI.py` (QGIS Python console; needs `basins5.geojson` and the SRTM GeoTIFFs exported by script 1; set `BASE` to their folder) | `QGIS_results.csv` | Section 4.2, Table 4 |
+| `3_GEE_native_grid_test.js` | `GEE_native_grid_test.csv` | Section 4.2 |
+| `4_GEE_highres_England.js` | `GEE_highres_England.csv` | Section 4.3, Table 6 |
+| `5_GEE_pixel_inclusion_test.js` | `GEE_pixel_inclusion_test.csv` | Section 4.2 |
+| `6_GEE_pixel_counts.js` | `GEE_pixel_counts.csv` | Section 4.7 |
+| `Figure4_plot.py` (Python, pandas and matplotlib) | `Figure_4` as PNG, TIFF (1250 dpi), PDF and EPS, drawn from `data/BATU_HA_revision_batch.csv` | Figure 4 |
 
-All output files are reproduced as tables in the Supplementary Material of the paper.
+The output files used in the paper are in the `data` folder and are reproduced as tables in the Supplementary Material of the paper.
 
 ## Limitations
 
@@ -152,5 +176,6 @@ If you use BATU-HA, please cite the paper:
 
 ## License
 
-`[LICENSE: name of the license, see the LICENSE file]`
+The source code is released under the GNU General Public License v3.0 (GPL-3.0). See the [LICENSE](LICENSE) file for the full text.
 
+The user guide and the documentation are licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
